@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:v-on="http://www.w3.org/1999/xhtml">
+<html xmlns:v-on="http://www.w3.org/1999/xhtml" lang="zh-CN">
 
 <head>
   <meta charset="UTF-8">
@@ -9,32 +9,24 @@
   <!--<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>-->
   <!-- 生产环境版本，优化了尺寸和速度 -->
   <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
-  <!-- import CSS -->
-  <!--    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">-->
-  <!-- import JavaScript -->
-  <!--    <script src="https://unpkg.com/element-ui/lib/index.js"></script>-->
 
-  <!-- import Axios -->
-  <!--    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>-->
-  <script src="https://cdn.bootcss.com/axios/0.19.2/axios.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
+  <script src="https://unpkg.com/element-ui/lib/index.js"></script>
 
   <!-- Bootstrap CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
-  <!-- Optional JavaScript -->
-  <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-Lge2E2XotzMiwH69/MXB72yLpwyENMiOKX8zS8Qo7LDCvaBIWGL+GlRQEKIpYR04" crossorigin="anonymous"></script>
-  <title>中华人民共和国统计用行政区划代码</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net.cn/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net.cn/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net.cn/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net.cn/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>  <title>行政区划代码</title>
 </head>
 
 <body>
-<div class="container-xl" id='xzqh' v-cloak>
+<div class="container-xl" id='vue' v-cloak>
   <div class="text-center">
-    <a :href="'http://www.stats.gov.cn/tjsj/tjbz/tjyqhdmhcxhfdm/'+year" title="点击跳转国际统计局行政区划代码" target="_blank">
-      <img src="http://www.stats.gov.cn/images/banner.jpg">
+    <a href="https://www.stats.gov.cn/" title="点击跳转国际统计局行政区划代码" target="_blank">
+      <img src="https://www.stats.gov.cn/images/banner.jpg" alt="">
     </a>
-    <h3>中华人民共和国统计用区划代码和城乡划分代码</h3>
+    <h3>统计用区划代码和城乡划分代码（国家统计局历史公开数据）</h3>
   </div>
   <div class="row"> 年份
     <label v-for="item in years" @click="isPar=1">
@@ -44,138 +36,135 @@
   </div>
   <div class="row">
     <ul class="list-group col" v-show="provinces.length">
-      <li class="list-group-item">省级</li>
+      <li class="list-group-item">省级 [{{provinces.length}}]</li>
       <li v-for='item in provinces' @click='itemClickFn(item)' class="list-group-item" :class="province===item[0]?'active':''" :key="year+item[0]">
-        {{item[0]/1000000}} {{item[1]}}
+        <div>{{item[0] / 1000000}}</div>
+        <div>{{item[1]}}</div>
       </li>
     </ul>
     <ul class="list-group col" v-show="cities.length">
-      <li class="list-group-item">地级</li>
+      <li class="list-group-item">地级 [{{cities.length}}]</li>
       <li v-for='item in cities' @click='itemClickFn(item)' class="list-group-item" :class="city===item[0]?'active':''" :key="year+item[0]">
-        {{item[0]/1000000}} {{item[1]}}
+        <DIV>{{item[0] / 1000000}}</DIV>
+        <div>{{item[1]}}</div>
       </li>
     </ul>
     <ul class="list-group col" v-show="counties.length">
-      <li class="list-group-item">县级</li>
+      <li class="list-group-item">县级 [{{counties.length}}]</li>
       <li v-for='item in counties' @click='itemClickFn(item)' class="list-group-item" :class="county===item[0]?'active':''" :key="year+item[0]">
-        {{item[0]/1000000}} {{item[1]}}
+        <DIV> {{item[0] / 1000000}}</DIV>
+        <div> {{item[1]}}</div>
       </li>
     </ul>
     <ul class="list-group col" v-show="towns.length">
-      <li class="list-group-item">乡镇级</li>
+      <li class="list-group-item">乡镇级 [{{towns.length}}]</li>
       <li v-for='item in towns' v-on:click='itemClickFn(item)' class="list-group-item" :class="town===item[0]?'active':''" :key="year+item[0]">
-        {{item[0]/1000}} {{item[1]}}
+        <DIV> {{item[0] / 1000}}</DIV>
+        <div> {{item[1]}}</div>
       </li>
     </ul>
     <ul class="list-group col-3" v-show="villages.length">
-      <li class="list-group-item">村级</li>
+      <li class="list-group-item">村级 [{{villages.length}}]</li>
       <li v-for='item in villages' @click='itemClickFn(item)' class="list-group-item" :class="village===item[0]?'active':''" :key="year+item[0]">
-        {{item[0]}}-{{item[2]}} {{item[1]}}
+        <DIV> {{item[0]}}-{{item[2]}}</DIV>
+        <div> {{item[1]}}</div>
       </li>
     </ul>
   </div>
   <div class="text-center" style="background-color: #1E67A7; color:white">
     <p>
-      数据来源：<a href="http://www.stats.gov.cn/" style="color: white">国家统计局</a>
+      数据来源：<a href="https://www.stats.gov.cn/" style="color: white" target="_blank">>国家统计局（停止更新）</a>
     </p>
     <p>
-      <a href="https://github.com/life5211/xzqh/issues" style="color: white" target="_blank"> 数据有误请留言</a>
+      <a href="https://github.com/life5211/xzqh/issues" style="color: white" target="_blank"> 留言</a>
     </p>
   </div>
 </div>
 
 <style>
-  [v-cloak] {
-    display: none;
-  }
+    [v-cloak] {
+        display: none;
+    }
 
+    .list-group-item {
+        cursor: pointer;
+    }
 </style>
-
 </body>
 
 
 <script>
-    // const field = ['', 'province', 'city', 'county', 'town', 'village'];
-    // const fields = ['', 'provinces', 'cities', 'counties', 'towns', 'villages'];
-    const vm = new Vue({
-        el: '#xzqh',
-        data: {
-            china: '000000000000', isPar: 1,
-            years: ['2020', '2019', '2018'], year: '',
-            provinces: [], province: '',
-            cities: [], city: '',
-            counties: [], county: '',
-            towns: [], town: '',
-            villages: [], village: '',
-            field: ['country', 'province', 'city', 'county', 'town', 'village'],
-            fields: ['countries', 'provinces', 'cities', 'counties', 'towns', 'villages']
-        },
-        methods: {
-            itemClickFn(item) {
-                this.isPar = item[3];
-                let level = item[2] > 4 ? 5 : item[2];
-                this[this.field[level]] = item[0];
-            },
-            getJson: function (code, type) {
-                if (this.isPar < 1) {
-                    this.clearArr(type);
-                    return "没有下级行政机构";
-                }
-                if (!code) {
-                    return "目标行政代码为空"
-                }
-                axios.get('json/' + this.year + '/' + code + '.json')
-                    .then(function (response) {
-                        let dataType = response.data[0][2] > 4 ? 5 : response.data[0][2];
-                        vm[vm['fields'][dataType]] = response.data;
-                        vm[vm['field'][dataType]] = response.data[0][0];
-                        vm['isPar'] = response.data[0][3];
-                        if (dataType > type) {
-                            vm.clearArr(type, dataType);
-                        }
-                    })
-                    .catch(function (error) {
-                            vm.clearArr(type);
-                            console.log(error);
-                        }
-                    );
-            },
-            clearArr(start, end) {
-                start = start || 0;
-                end = end || vm.fields.length;
-                vm.field.forEach((val, i) => {
-                    if (i >= start && i < end) {
-                        vm[vm.fields[i]] = [];
-                        vm[vm.field[i]] = '';
-                    }
-                });
-            }
-        },
-        watch: {
-            year: function (val, oldVal) {
-                this.getJson(this.china, 1);
-            },
-            province(val) {
-                this.getJson(val, 2);
-            },
-            city(val) {
-                this.getJson(val, 3);
-            },
-            county(val) {
-                this.getJson(val, 4);
-            },
-            town(val) {
-                this.getJson(val, 5);
-            }
-        },
-        created() {
-            this.year = this.years[0];
+  const vue = new Vue({
+    el: '#vue',
+    data: {
+      china: '000000000000', isPar: 1,
+      years: [2024, 2023, 2022, 2021, 2020, 2019, 2018, 2010],
+      year: '',
+      provinces: [], province: '',
+      cities: [], city: '',
+      counties: [], county: '',
+      towns: [], town: '',
+      villages: [], village: '',
+      field: ['country', 'province', 'city', 'county', 'town', 'village'],
+      fields: ['countries', 'provinces', 'cities', 'counties', 'towns', 'villages']
+    },
+    methods: {
+      itemClickFn(item) {
+        this.isPar = item[3];
+        let level = item[2] > 4 ? 5 : item[2];
+        this[this.field[level]] = item[0];
+      },
+      getJson(code, type) {
+        if (this.isPar < 1) {
+          this.clearArr(type);
+          return "没有下级行政机构";
         }
-    });
+        if (!code) return "目标行政代码为空";
+        fetch(`json/${this.year}/${code}.json`).then((response) => response.json()).then(data => {
+          let dataType = data[0][2] > 4 ? 5 : data[0][2];
+          this[this['fields'][dataType]] = data;
+          this[this['field'][dataType]] = data[0][0];
+          this['isPar'] = data[0][3];
+          if (dataType > type) {
+            this.clearArr(type, dataType);
+          }
+        }).catch(error => {
+              this.clearArr(type);
+              console.log(error);
+            }
+        );
+      },
+      clearArr(start, end) {
+        start = start || 0;
+        end = end || vue.fields.length;
+        vue.field.forEach((val, i) => {
+          if (i >= start && i < end) {
+            vue[vue.fields[i]] = [];
+            vue[vue.field[i]] = '';
+          }
+        });
+      }
+    },
+    watch: {
+      year: function (val, oldVal) {
+        this.getJson(this.china, 1);
+      },
+      province(val) {
+        this.getJson(val, 2);
+      },
+      city(val) {
+        this.getJson(val, 3);
+      },
+      county(val) {
+        this.getJson(val, 4);
+      },
+      town(val) {
+        this.getJson(val, 5);
+      }
+    },
+    created() {
+      this.year = this.years[0];
+    }
+  });
 </script>
-
-<style>
-
-</style>
-
 </html>
